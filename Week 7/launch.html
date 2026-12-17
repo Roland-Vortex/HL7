@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART on FHIR Launch — Appointment Prep & Health Link Viewer</title>
+  <script src="https://cdn.jsdelivr.net/npm/fhirclient/build/fhir-client.js"></script>
+</head>
+<body>
+  <p>Starting SMART on FHIR authorization...</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const iss = params.get("iss") || "https://launch.smarthealthit.org/v/r4/fhir";
+    const clientId = params.get("client_id") || "appointment_prep_health_link_client";
+    const redirectUri = new URL("index.html", window.location.href).toString();
+
+    FHIR.oauth2.authorize({
+      iss,
+      clientId,
+      scope: "launch/patient openid fhirUser patient/Patient.rs patient/Observation.rs patient/Condition.rs",
+      redirectUri
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Break the Code — Patient Summary & SMART Health Link</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      align-items: center;
+    }
+    input, button {
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    input {
+      background: var(--card);
+      color: var(--text);
+      min-width: 260px;
+    }
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    button.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    ul { padding-left: 1.2rem; margin: 0.5rem 0 0; }
+    pre {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+    .shlink-box { word-break: break-all; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header style="margin-bottom: 1.25rem;">
+      <h1>Appointment Prep & Health Link Viewer</h1>
+      <p class="muted">Review patient details, recent observations, and conditions, or create a SMART Health Link payload.</p>
+    </header>
+
+    <div class="toolbar">
+      <input id="fhirBaseUrl" type="text" value="https://hapi.fhir.org/baseR4" aria-label="FHIR Base URL" />
+      <input id="patientIdInput" type="text" placeholder="Optional Patient ID (or load sample)" aria-label="Patient ID" />
+      <button id="loadBtn" type="button">Load Patient Data</button>
+      <button id="demoBtn" type="button" class="secondary">Load Sample Data</button>
+      <button id="healthLinkBtn" type="button">Create Health Link</button>
+    </div>
+
+    <p id="statusText" class="muted">Ready. Click "Load Sample Data" or enter a FHIR R4 Patient ID.</p>
+
+    <div class="grid">
+      <section class="card" id="patientCard">
+        <h2>Patient Information</h2>
+        <p class="muted">No patient loaded yet.</p>
+      </section>
+
+      <section class="card" id="conditionsCard">
+        <h2>Recorded Conditions</h2>
+        <p class="muted">No conditions loaded yet.</p>
+      </section>
+    </div>
+
+    <section class="card" id="observationsCard" style="margin-bottom: 1.5rem;">
+      <h2>Recent Observations</h2>
+      <p class="muted">No observations loaded yet.</p>
+    </section>
+
+    <section class="card" id="healthLinkSection" style="display: none;">
+      <h2>SMART Health Link (IPS Bundle Preview)</h2>
+      <p class="muted"><strong>Steps traced:</strong> 1. Retrieve &rarr; 2. Assemble IPS Bundle &rarr; 3. Encrypt (client-side key/payload) &rarr; 4. Upload (mock/manifest) &rarr; 5. Share (<code>shlink:/</code>)</p>
+      <p><strong>Generated Link URI:</strong></p>
+      <pre id="shlinkOutput" class="shlink-box"></pre>
+      <p><strong>Assembled IPS-Style Bundle JSON:</strong></p>
+      <pre id="bundleOutput"></pre>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
