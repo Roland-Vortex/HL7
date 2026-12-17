@@ -1,8 +1,36 @@
 {
-	"folders": [
-		{
-			"path": "."
-		}
-	],
-	"settings": {}
+  "fhir_version": "4.0.1",
+  "fhir_endpoint": "https://api.mock.health/fhir",
+  "authorization_endpoint": "https://api.mock.health/smart/authorize",
+  "token_endpoint": "https://api.mock.health/smart/token",
+  "capabilities": [
+    "launch-ehr",
+    "launch-standalone",
+    "sso-openid-connect",
+    "client-v2",
+    "context-standalone-patient"
+  ],
+  "code_challenge_methods_supported": [
+    "S256"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "refresh_token",
+    "client_credentials"
+  ],
+  "scopes_supported": [
+    "openid",
+    "fhirUser",
+    "launch",
+    "launch/patient",
+    "patient/Patient.rs",
+    "patient/Observation.rs",
+    "patient/Observation.cruds",
+    "user/*.*"
+  ],
+  "folders": [
+    {
+      "path": "."
+    }
+  ]
 }
